@@ -1,0 +1,91 @@
+/* 箭头画在目标旁边，不占按钮的点击区域，也不会进入旅拍。 */
+:where([data-guided]){position:relative}
+[data-guided]::after{
+  content:"";pointer-events:none;position:absolute;z-index:5;
+  width:var(--arrow-size,clamp(29px,4.6vw,44px));aspect-ratio:1;
+  left:var(--arrow-x,50%);top:var(--arrow-y,50%);
+  translate:-50% -50%;rotate:var(--arrow-angle,0deg);
+  background:center/contain no-repeat url("assets/guide-arrow.svg");
+  filter:drop-shadow(0 2px 1px #77381342);
+  animation:point-to 1.1s ease-in-out infinite;
+}
+@keyframes point-to{
+  0%,100%{transform:translateY(-11%)}
+  50%{transform:translateY(6%)}
+}
+@media(prefers-reduced-motion:reduce){[data-guided]::after{animation:none}}
+.arrow-setting{
+  display:flex;align-items:center;gap:7px;margin:14px 0;
+  cursor:pointer;font-size:14px;color:var(--green);
+}
+.arrow-setting input{width:18px;height:18px;accent-color:var(--green)}
+#helpNotice{
+  display:flex;align-items:center;justify-content:space-between;gap:5px;margin:6px 18px;
+  background:#e7f4e9;color:#296052;padding:4px 6px 4px 12px;font-size:13px;border-radius:12px;
+}
+#showHelp{display:inline;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:2px 4px}
+#dismissHelp{flex:none;width:28px;height:28px;font-size:20px;border-radius:50%}
+#dismissHelp:hover{background:#ccead9}
+
+/* 小屋和家门口 */
+#cat[data-guided]{--arrow-x:45%;--arrow-y:7%;--arrow-angle:-10deg}
+#cat.ay-dressed[data-guided]{--arrow-y:-2%}
+#suitcase[data-guided]{--arrow-x:-15%;--arrow-angle:-90deg}
+#doorbell[data-guided]{--arrow-x:76%;--arrow-y:55%;--arrow-angle:90deg}
+#ay-frames [data-guided]{--arrow-x:-10%;--arrow-y:-5%;--arrow-angle:-42deg}
+#ay-dress[data-guided]{--arrow-x:106%;--arrow-y:57%;--arrow-angle:90deg}
+#ay-photos[data-guided]{--arrow-x:calc(50% + 65px);--arrow-y:62%;--arrow-size:32px;--arrow-angle:90deg}
+#ay-care[data-guided]{--arrow-x:17%;--arrow-angle:-90deg;--arrow-size:clamp(24px,4vw,36px)}
+#ay-stickers[data-guided]::after{
+  position:static;order:-1;translate:none;rotate:-90deg;width:23px;flex:none;
+}
+#guide[data-tour-home]~#tray #pack{
+  box-shadow:0 3px #b9dace;background:#e3f4ec;color:#176c60;
+}
+#reply[data-guided]::before{display:none}
+#reply[data-guided]::after{
+  position:static;order:-1;translate:none;rotate:-90deg;width:23px;flex:none;
+}
+
+/* 拍照时指向快门，只有玩家主动要提示才标出风景里的信物。 */
+#ay-snap[data-guided]{--arrow-y:calc(100% + 27px);--arrow-angle:180deg}
+.find[data-guided]{--arrow-y:-17px;--arrow-size:clamp(26px,4vw,38px)}
+.find[data-guided][data-arrow-from="right"]{
+  --arrow-y:50%;--arrow-x:calc(100% + 18px);--arrow-angle:90deg;
+}
+.find[data-guided][data-arrow-from="left"]{
+  --arrow-y:50%;--arrow-x:-18px;--arrow-angle:-90deg;
+}
+#tray [data-guided]{--arrow-angle:-90deg;--arrow-x:13%;--arrow-size:32px}
+@media(max-width:790px){
+  #tray [data-guided]{--arrow-size:clamp(22px,5vw,28px);--arrow-x:16%;--arrow-y:30%}
+}
+@media(max-width:620px){
+  #helpNotice{margin:6px 9px;font-size:12px;padding-left:8px}
+  #cat[data-guided]{--arrow-y:1%}
+  #ay-frames [data-guided]{--arrow-x:-35%;--arrow-y:-14%;--arrow-size:24px}
+  #ay-photos[data-guided]{--arrow-x:calc(50% + 40px);--arrow-size:21px}
+  #ay-care[data-guided]{--arrow-x:10%}
+  /* 窄屏的爱心紧挨着拍照键下方，箭头放在工具栏内。 */
+  #ay-snap[data-guided]::after{
+    position:static;order:-1;translate:none;rotate:-90deg;width:23px;flex:none;
+  }
+}
+@media(min-width:366px) and (max-width:620px){
+  #ay-stickers[data-guided]::after{position:absolute;translate:-50% -50%;left:calc(50% - 23px);top:23%;width:21px}
+}
+
+/* 弹窗里的箭头留在按钮边缘，给正文和照片留出空间。 */
+#modal [data-guided]{--arrow-size:27px;--arrow-x:9%;--arrow-angle:-90deg}
+#modal .primary[data-guided]{padding-inline:39px 16px}
+#modal #gifts[data-guided],#modal .row[data-guided],#modal .ay-frame-row[data-guided]{
+  --arrow-x:-5px;--arrow-size:23px;
+}
+#modal #letters .row[data-guided]{padding-left:13px}
+#modal #ay-options[data-guided]{--arrow-size:22px;--arrow-x:12px;--arrow-y:38px;padding-left:23px}
+#modal #ay-import[data-guided]{--arrow-x:-12px}
+#modal .letter-end{padding-left:25px;--arrow-size:20px;--arrow-x:11px}
+#modal .ay-rack[data-guided]{--arrow-x:-6px;--arrow-size:22px}
+#modal :is(.ay-tabs,.ay-notes) [data-guided]{--arrow-angle:0deg;--arrow-size:20px;--arrow-x:50%;--arrow-y:-8px}
+#modal .mood-controls button{padding-inline:16px}
+#modal .mood-controls [data-guided]{--arrow-x:13px;--arrow-size:20px;padding-inline:25px 7px}

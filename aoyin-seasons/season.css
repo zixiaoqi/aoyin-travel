@@ -1,0 +1,281 @@
+/* 四季与归途。所有样式仅作用于新增部件。 */
+#ay-extra{
+  position:absolute;z-index:2;top:3.5%;left:50%;translate:-50% 0;
+  display:flex;align-items:center;gap:5px;padding:3px 5px;
+  background:#fffdf1f7;border-radius:24px;
+  box-shadow:0 3px 0 #603c2b25,0 4px 12px #62371812,inset 0 0 0 1px #fff;
+}
+#ay-extra button{
+  position:relative;gap:7px;font-size:14px;color:#614235;
+  padding:0 10px;min-height:36px;white-space:nowrap;
+  border-radius:20px;font-weight:700;
+}
+#ay-extra button>span{display:flex;align-items:center;justify-content:center;gap:inherit}
+#ay-extra i{font-style:normal}
+#ay-extra #ay-snap{color:#136858;background:#ddf3e6}
+#stage[data-mode=away] #ay-snap{color:white;background:var(--green);box-shadow:0 2px #105f58}
+#stage[data-mode=away] #ay-snap:hover{background:#126a60}
+#ay-extra #ay-snap:disabled{opacity:.6;cursor:wait}
+#stage[data-mode=away] #ay-care i,#stage[data-mode=hunt] #ay-care i{display:none}
+#ay-extra button + button:before{
+  content:"";position:absolute;left:-3px;height:17px;border-left:1px solid #e6d3b8;
+}
+#ay-extra button[hidden] + button:before{display:none}
+#ay-extra svg{width:23px;transition:transform .2s}
+#ay-extra button:hover,#ay-extra button:focus-visible{background:#ffeed7}
+#ay-extra button:hover svg{transform:rotate(-8deg) scale(1.08)}
+#ay-extra .ay-snow{background:#e1f1f4;color:#265e6d}
+#ay-extra .ay-snow:after{content:"❄";color:#33768e}
+#ay-stickers{color:#865441;font-weight:700;font-size:13px;gap:4px;padding:7px 5px;border-radius:16px;white-space:nowrap}
+#ay-stickers svg{width:18px;color:#ab5d43;fill:#ffe3c8}
+#ay-stickers:hover,#ay-stickers:focus-visible{background:#fff0df}
+@media(min-width:621px){
+  #location,#love{top:3.5%;height:42px}
+}
+@media(min-width:621px) and (max-width:860px), (min-width:621px) and (max-height:760px){
+  #location,#love{height:36px}
+  #ay-extra{gap:3px;padding:2px 4px}
+  #ay-extra button{font-size:13px;padding:0 9px;gap:5px;min-height:32px}
+  #ay-extra svg{width:20px}
+}
+@media(min-width:621px) and (max-width:710px){
+  #ay-extra{left:53%}
+  #ay-extra #ay-photos i{display:none}
+}
+/* 窄屏给三个按钮单独留出画面顶部的一行，找物坐标仍以原画为准。 */
+@media(max-width:620px){
+  #ay-extra{
+    position:relative;inset:auto;translate:none;justify-content:center;
+    padding:4px 5px;gap:4px;border-radius:0;
+    background:linear-gradient(#fff8e9,#ffedcd);box-shadow:0 2px 0 #92572026;
+  }
+  #ay-extra button{min-height:36px;padding:0 7px;gap:5px;flex:auto;font-size:13px}
+  #ay-extra svg{width:20px}
+  #ay-extra .ay-snow:after{display:none}
+  #ay-stickers{flex:none;flex-direction:column;gap:0;font-size:11px;padding:2px 4px}
+  #ay-extra #ay-photos i{display:none}
+}
+/* 小屋里的家具本身就是按钮。透明区域让点按穿过，保留摸头与好感度操作。 */
+#stage[data-mode=home] #ay-extra{
+  position:absolute;inset:0;translate:none;display:block;pointer-events:none;
+  padding:0;background:none;box-shadow:none;
+}
+#stage[data-mode=home] #ay-extra button{
+  position:absolute;pointer-events:auto;background:none;
+  padding:0;min-height:0;display:flex;align-items:flex-end;border-radius:12px;
+  font-size:clamp(11px,1.8vw,14px);letter-spacing:.04em;
+}
+#stage[data-mode=home] #ay-extra button:before,
+#stage[data-mode=home] #ay-extra svg{display:none}
+#stage[data-mode=home] #ay-extra button>span{
+  background:#fffae9;box-shadow:0 2px 0 #884e3430;
+  border-radius:30px;padding:.28em .86em;
+  transition:transform .2s;
+}
+#stage[data-mode=home] #ay-extra #ay-dress{left:3%;top:26%;width:21.4%;height:55%}
+#stage[data-mode=home] #ay-dress>span{position:absolute;bottom:29%}
+#stage[data-mode=home] #ay-extra #ay-photos{left:66.6%;top:32%;width:29.5%;height:8%}
+#stage[data-mode=home] #ay-extra #ay-photos i{display:inline}
+/* 三个相框各自可点，下面的标签仍然打开相册。 */
+#ay-frames{display:none}
+#stage[data-mode=home] #ay-frames{
+  display:grid;grid-template-columns:repeat(3,1fr);position:absolute;z-index:3;
+  left:68.8%;width:25.3%;top:16.5%;bottom:68%;
+}
+#ay-frames button{border-radius:8%;transform:none}
+#ay-frames button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #fff9df;background:#fffce522}
+/* 第一层抽屉都能点，便签本身只需一小张。 */
+#stage[data-mode=home] #ay-extra #ay-care{
+  left:68.2%;top:50.5%;width:25.2%;height:15.5%;align-items:center;
+}
+#stage[data-mode=home] #ay-extra #ay-care>span{
+  position:relative;width:40%;height:61%;min-width:40px;min-height:21px;
+  padding:.15em 0 0;rotate:-4deg;color:#744025;background:#fff1ac;
+  box-shadow:0 2px 1px #75351f38;border-radius:2px 2px 6px 2px;
+}
+#stage[data-mode=home] #ay-extra #ay-care>span:after{
+  content:"";position:absolute;top:-9%;width:41%;height:19%;rotate:2deg;
+  background:#ef8871ed;
+}
+#stage[data-mode=home] #ay-care i{display:none}
+#stage[data-mode=home] #ay-extra button:hover>span{transform:scale(1.06)}
+#suitcase{position:absolute;left:70%;top:67%;width:19%;height:24%;border-radius:15%;rotate:4deg}
+#suitcase:hover,#suitcase:focus-visible{outline:3px dashed #fff2c2;outline-offset:2px;background:#fff5c329}
+@media(max-width:620px){
+  #stage[data-mode=home] #ay-extra button>span{padding:.14em .56em}
+  #stage[data-mode=home] #ay-extra #ay-photos{height:10%}
+  #stage[data-mode=home] #ay-frames{top:18.5%}
+}
+@media(max-width:390px){
+  #stage[data-mode=home] #love{top:2.6%;padding-block:1px}
+}
+@media(max-width:365px){
+  #ay-extra button{font-size:12px;padding:0 4px;gap:4px}
+  #ay-extra svg{width:18px}
+  .speech:has(#ay-stickers){display:grid;grid-template-columns:auto 1fr auto}
+  .speech b,#line{grid-row:span 2}
+  #ay-stickers,#reply{grid-column:3}
+  #ay-stickers{flex-direction:row;gap:3px}
+  #ay-stickers svg{width:17px}
+}
+.ay-dressed>img{visibility:hidden}
+svg.ay-figure{height:auto;width:100%;display:block;overflow:visible;pointer-events:none}
+#cat .ay-figure,.reading .ay-figure{position:absolute;bottom:1%;left:3%;width:94%;transform-origin:50% 90%}
+#cat .ay-figure{animation:float 3.2s ease-in-out infinite}
+#cat.pop .ay-figure{animation:bounce .45s ease-out}
+#modal:has(.ay-rack){width:min(455px,94vw)}
+.ay-hint{font-size:13px;color:#7a6356;line-height:1.65;margin:10px 0}
+.ay-mirror{display:flex;align-items:center;gap:14px;background:#f9ecda;border-radius:17px;padding:14px;font-size:14px;line-height:1.7}
+.ay-mirror{background:linear-gradient(125deg,#d2eee4,#f4f6da)}
+#ay-preview{width:44%;flex:none}
+#ay-preview img,.ay-swatch img{display:block;width:100%}
+#ay-name{display:block;font-size:19px;color:#196b5f;margin-bottom:6px}
+.ay-rack{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}
+.ay-swatch,.ay-tabs button{border-radius:12px;color:#674d3c;background:#fdf5e5;border:1px solid #e5d4bd}
+.ay-swatch{min-width:0;padding:5px 2px;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.ay-swatch:disabled{opacity:.45;cursor:default}
+.ay-swatch span{white-space:nowrap}
+#modal .ay-swatch[aria-pressed=true],#modal .ay-tabs button[aria-pressed=true]{background:#ddf1e6;border-color:#208379;color:#196d5e;box-shadow:inset 0 0 0 1px #208379}
+#ay-default{text-align:center;margin-bottom:0}
+#ay-makeSnow{font-weight:700;color:#1c766d;text-decoration:underline;text-underline-offset:4px}
+#modal .ay-copy{font-size:15px;line-height:1.8;margin:12px 0}
+.ay-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0 6px}
+.ay-tabs button{flex:1;height:36px;font-size:15px}
+.ay-polaroid{background:white;box-shadow:0 2px 10px #482c111c;margin:13px 3px 15px;padding:7px 9px 9px;transform:rotate(-1deg)}
+.ay-polaroid img,#ay-returnCard{display:block;max-height:36svh;width:100%;object-fit:contain}
+.ay-polaroid figcaption{display:flex;align-items:center;justify-content:space-between;color:#905238;font-size:14px;margin:7px 5px 0;font-weight:bold}
+.ay-polaroid figcaption span{font-size:12px;color:#1e796d}
+.ay-tabs:has(#ay-travel){display:grid;grid-template-columns:repeat(4,1fr) 1.9fr 1.4fr;gap:4px}
+.ay-tabs:has(#ay-travel) button{font-size:clamp(12px,3.5vw,15px);white-space:nowrap;min-width:0}
+#modal:has(.ay-roll),#modal:has(.ay-print){width:min(94vw,640px)}
+.ay-roll{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:9px 3px;max-height:53svh;overflow:auto}
+.ay-shot{display:block;background:white;padding:6px;text-align:left;border-radius:6px;box-shadow:0 2px 5px #74372024}
+.ay-shot img{display:block;width:100%;aspect-ratio:960/520;object-fit:cover;margin-bottom:5px}
+.ay-roll.ay-own img{aspect-ratio:1;max-height:24svh;object-fit:contain;background:#fbf7ee}
+.ay-shot b,.ay-shot small{display:block;margin:0 2px;color:#754433;font-size:14px}
+.ay-shot small{font-size:12px;color:var(--muted)}
+.ay-polaroid.ay-print img{max-height:48svh}
+#modal .ay-photo-status{color:var(--green);margin:10px 0;font-size:14px;text-align:center}
+.ay-photo-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 12px}
+.ay-photo-actions>*{font-size:14px;padding:8px 4px;font-weight:bold;color:#73513e;text-decoration:underline;text-underline-offset:4px}
+.ay-photo-actions #ay-pin,.ay-photo-actions #ay-arrange{color:#196d5e}
+.ay-photo-actions svg{width:18px}
+.ay-import-status{font-size:13px;text-align:center;color:var(--green)}
+.ay-photo-actions #ay-deleteShot{color:#ad4938}
+@media(max-width:420px){
+  .ay-photo-actions{column-gap:6px}
+  .ay-photo-actions>*{font-size:13px;padding-inline:2px}
+  .ay-photo-actions:has(a){display:grid;grid-template-columns:1fr 1fr;text-align:center}
+}
+/* 照片墙预览和小屋里的方形照片使用相同的裁切位置。 */
+#modal:has(.ay-frame-row){width:min(94vw,470px);padding:clamp(16px,5vw,26px)}
+.ay-pin-preview{display:block;width:100%;max-height:28svh;object-fit:contain;margin-top:14px}
+.ay-frame-row{
+  display:grid;grid-template-columns:repeat(3,minmax(0,100px));justify-content:center;
+  gap:clamp(9px,3.2vw,21px);margin:14px 0 10px;padding:14px 5% 4px;
+  background:linear-gradient(#ffefcd,#ffe1b4);border-radius:14px 14px 4px 4px;
+  border-bottom:6px solid #d79460;box-shadow:0 3px #a56341;
+}
+.ay-frame,#ay-options button{
+  min-width:0;display:block;padding:5px 5px 3px;border:2px solid transparent;
+  border-radius:7px;background:#fff;box-shadow:0 2px 5px #65321a29;
+  color:#794a31;font-size:13px;font-weight:700;
+}
+.ay-frame img,#ay-options img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:3px;border-radius:3px}
+.ay-frame .ay-landscape,#ay-options .ay-landscape{object-position:left center}
+.ay-frame[aria-pressed=true],#ay-options button[aria-pressed=true]{
+  color:#116454;border-color:#208379;background:#ddf1e6;
+}
+.ay-wall-tools{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#725240;font-size:13px}
+#ay-auto{color:#196d5e;font-weight:bold;white-space:nowrap;padding:7px 0}
+#ay-auto:disabled{color:#887b6c;font-weight:400;cursor:default}
+.ay-sources{margin:4px 0}
+.ay-sources button{font-size:14px}
+#ay-options{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  max-height:27svh;overflow:auto;padding:8px 3px;
+}
+#ay-options button{font-size:12px;font-weight:400;padding:3px}
+#ay-options button span{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#ay-options>p{grid-column:1/-1;font-size:14px;color:var(--muted);text-align:center}
+#ay-saveWall{margin-top:6px}
+.ay-no-shots{padding:27px 16px;font-size:15px;line-height:1.8;text-align:center}
+.ay-no-shots svg{width:44px;margin:0 auto 16px}
+.ay-insert{margin-top:12px;background:#f9f0df;font-size:14px;font-weight:bold;color:#764e3b;width:100%;padding:5px 10px;gap:10px;border-radius:12px}
+.ay-insert img{width:44px;border-radius:6px}
+.ay-insert span{margin-left:auto;font-size:24px}
+#ay-homecoming{position:relative;overflow:hidden;width:100%;height:100%;background:#e7d5c3}
+#ay-homecoming img{position:absolute;display:block;width:100%;height:100%;inset:0;pointer-events:none}
+#ay-homecoming .ay-blur{object-fit:cover;filter:blur(17px);transform:scale(1.1);opacity:.62}
+#ay-homecoming .ay-door{object-fit:contain}
+#ay-homecoming span{position:absolute;top:14%;right:8%;padding:7px 14px;border-radius:20px 20px 20px 2px;background:#fff8e4;color:#704d3d;box-shadow:0 2px 8px #55443315;font-size:clamp(12px,2.3vw,19px);font-weight:700}
+#stage[data-mode=door] #doorbell{left:22%;width:56%;top:1%;height:98%;border-radius:14px}
+#stage[data-mode=door] #doorbell span{left:27%;top:16%;width:8%;border-color:white}
+#ay-returnCard{margin:10px auto 0;max-height:26svh;width:auto;max-width:100%;border-radius:10px}
+@media(max-width:540px){
+ .ay-mirror{padding:10px;gap:10px}
+ .ay-swatch{font-size:11px}
+ #ay-homecoming span{top:18%;right:4%}
+}
+@media(max-width:354px){.ay-rack{grid-template-columns:repeat(3,1fr)}.ay-swatch svg,.ay-swatch img{max-width:55px}}
+@media(prefers-reduced-motion:reduce){#cat .ay-figure{animation:none!important}}
+
+/* 叮嘱只显示一张完整照片。中文排版跟随原图等比缩放。 */
+#modal:has(.ay-notes){
+  width:min(94vw,504px);max-width:96vw;max-height:95vh;max-height:95svh;
+  padding:16px 18px 20px;overflow-y:auto;
+}
+#modal:has(.ay-notes) h2{line-height:34px;font-size:20px;white-space:nowrap}
+.ay-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:13px 0 12px}
+.ay-notes button{
+  font-size:clamp(12px,3.65vw,15px);font-weight:600;min-height:40px;
+  border:1px solid #e6d7c1;border-radius:12px;background:#fcf5e8;color:#765445;
+  white-space:nowrap;min-width:0;
+}
+.ay-notes button[aria-selected=true]{
+  background:#dff2e9;color:#11675b;border-color:#218477;
+  box-shadow:inset 0 0 0 1px #218477;
+}
+.ay-note-card{background:white;box-shadow:0 0 0 1px #ede3d4;border-radius:13px;padding:4px}
+.ay-note-head{display:flex;align-items:center;justify-content:space-between;padding:5px 10px 0;gap:6px;font-size:12px;color:#8a7163}
+.ay-to{color:#9c4939;font:600 20px/1.45 "STKaiti","KaiTi","Kaiti SC",serif;letter-spacing:.04em}
+.ay-to::after{content:"♥";font-size:.68em;color:#e57865;margin-left:6px}
+.ay-sheet{
+  position:relative;display:block;margin:0 auto;width:100%;padding:0;
+  max-width:max(180px,calc((95svh - 241px) * var(--ay-ratio)));
+  color:#000;background:#fff;border-radius:0;cursor:zoom-in;
+}
+.ay-sheet img{display:block;width:100%;height:auto}
+.ay-sheet .ay-cn{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  text-anchor:middle;font-weight:700;font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+}
+.ay-cn{stroke:#000;stroke-width:1.5px}
+.ay-cn rect,.ay-cn path{stroke:none}
+.ay-cn text{stroke-linejoin:round}
+.ay-cn .ay-script{font-family:"STXingkai","STKaiti","KaiTi","Kaiti SC",serif;font-weight:400;stroke:none}
+#modal .ay-sheet:hover,#modal .ay-sheet:active,#ay-full .ay-sheet:hover,#ay-full .ay-sheet:active{transform:none}
+#modal #ay-promise{margin-top:14px;min-height:44px}
+#ay-full{
+  padding:0;width:min(96vw,850px);max-width:98vw;max-height:96svh;
+  background:#fff;overflow:hidden;border:0;border-radius:15px;
+}
+#ay-full::backdrop{background:#180c0bc4}
+#ay-full .ay-scroll{max-height:95svh;overflow:auto;overscroll-behavior:contain;outline:none}
+#ay-full .ay-to{display:block;position:sticky;left:0;padding:14px 25px 0;font-size:24px}
+#ay-full .ay-sheet{width:100%;min-width:min(570px,158vw);max-width:none;cursor:zoom-out;touch-action:pan-x pan-y pinch-zoom}
+#ay-full .close{right:12px;top:10px;color:#533c30;box-shadow:0 2px 8px #533c3024}
+@media(max-width:480px){
+  #modal:has(.ay-notes){padding:14px 12px 17px;border-radius:22px}
+  #modal:has(.ay-notes) h2{padding-left:5px;font-size:19px}
+  .ay-notes{margin:11px 0;gap:5px}
+  .ay-note-head{padding:4px 5px 0;font-size:11px}
+  .ay-to{font-size:18px}
+  .ay-sheet{max-width:max(180px,calc((95svh - 225px) * var(--ay-ratio)))}
+}
+@media(max-height:470px){
+  #modal:has(.ay-notes){padding-top:8px}
+  .ay-notes{margin:8px 0}
+  #modal:has(.ay-notes) .close,#modal:has(.ay-notes) .aoQuick{top:8px}
+}
+

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fff7e7">
+  <meta name="description" content="给小煎饼的七封信。和敖尹一起拍照、找信物，走过七站再回家。">
+  <link rel="icon" href="assets/guide-arrow.svg" type="image/svg+xml">
+  <title>敖尹小猫环游世界 · 给小煎饼的七封信</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title"><span id="logo"></span><h1>敖尹小猫环游世界</h1></div>
+      <button id="passport"></button>
+    </header>
+    <section class="game">
+      <div id="stage" aria-label="找出画面中的信物">
+        <div id="playfield">
+          <div id="scene"></div>
+          <div id="location"></div>
+          <button id="love"></button>
+          <button id="cat" aria-label="摸摸敖尹"></button>
+          <div id="reaction" class="sticker" hidden></div>
+          <div id="objects"></div>
+        </div>
+      </div>
+      <div class="speech">
+        <b>敖尹</b><span id="line" aria-live="polite"></span>
+        <button id="reply" hidden></button>
+      </div>
+      <div id="guide" role="status" aria-atomic="true">
+        <strong id="guideStep"></strong><span id="guideText"></span>
+      </div>
+      <div id="helpNotice" hidden>
+        <span>不懂怎么玩？点下方的<button id="showHelp">玩法说明</button>。</span>
+        <button id="dismissHelp" aria-label="知道了，关闭提示">×</button>
+      </div>
+      <div id="tray"></div>
+    </section>
+    <p hidden id="warning">浏览器限制了存档，请保持这个页面打开。</p>
+    <footer><span id="route"></span><button id="help">玩法说明</button></footer>
+    <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+  </main>
+  <script src="stops.js?v=e125196d0dd4"></script>
+  <script src="assets/cats.js"></script>
+  <script src="assets/icons.js"></script>
+  <script src="assets/scenes.js"></script>
+  <script src="settings.js?v=204c7ccfb5dd"></script>
+  <script src="stickers.js"></script>
+  <script src="assets/room.js"></script>
+  <script src="game.js"></script>
+  <script src="bgm.js"></script>
+  <script src="aoyin-seasons/photo-sprites.js"></script>
+  <script src="aoyin-seasons/camera.js"></script>
+  <script src="aoyin-seasons/season.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>
+
+
+
+

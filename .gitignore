@@ -1,0 +1,11 @@
+# Local Netlify folder
+.netlify
+
+# Local files
+.env
+.env.*
+.token
+.tools/
+node_modules/
+.DS_Store
+Thumbs.db
